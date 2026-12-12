@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://termoose.local/contracts/v1/model-provider-descriptor-v1.schema.json",
+  "title": "Termoose OpenAI-compatible model provider descriptor v1",
+  "description": "Proposed non-secret descriptor limited to providers exposing the OpenAI-compatible chat-completions interface. It is not a universal model manifest and does not describe d1 custom endpoints.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "contract_version",
+    "provider_id",
+    "protocol",
+    "base_url",
+    "model",
+    "capabilities"
+  ],
+  "properties": {
+    "contract": {
+      "const": "termoose.model-provider"
+    },
+    "contract_version": {
+      "const": "1.0"
+    },
+    "provider_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{1,63}$"
+    },
+    "protocol": {
+      "const": "openai-chat-completions"
+    },
+    "base_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://[^?#]+$"
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "api_key_env": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{1,63}$"
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chat_completions",
+        "streaming",
+        "tool_calls",
+        "reasoning"
+      ],
+      "properties": {
+        "chat_completions": {
+          "const": true
+        },
+        "streaming": {
+          "type": "boolean"
+        },
+        "tool_calls": {
+          "type": "boolean"
+        },
+        "reasoning": {
+          "type": "boolean"
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "context_tokens": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_output_tokens": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

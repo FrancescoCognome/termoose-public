@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://termoose.local/contracts/v1/error-v1.schema.json",
+  "title": "Termoose structured error v1",
+  "description": "Proposed normalized error object for adapter and tool boundaries. Messages and details must not contain credentials or personal data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "contract_version",
+    "code",
+    "message",
+    "retryable"
+  ],
+  "properties": {
+    "contract": {
+      "const": "termoose.error"
+    },
+    "contract_version": {
+      "const": "1.0"
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{1,63}$"
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "retryable": {
+      "type": "boolean"
+    },
+    "retry_after_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "origin": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "details": {
+      "type": "object"
+    }
+  }
+}

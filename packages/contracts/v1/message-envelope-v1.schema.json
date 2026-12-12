@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://termoose.local/contracts/v1/message-envelope-v1.schema.json",
+  "title": "Termoose message envelope v1",
+  "description": "Proposed language-neutral metadata envelope for internal Termoose adapter messages. It does not replace existing external APIs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "contract_version",
+    "message_type",
+    "message_id",
+    "correlation_id",
+    "created_at",
+    "producer",
+    "payload"
+  ],
+  "properties": {
+    "contract": {
+      "const": "termoose.message"
+    },
+    "contract_version": {
+      "const": "1.0"
+    },
+    "message_type": {
+      "enum": [
+        "request",
+        "response"
+      ]
+    },
+    "message_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "correlation_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "producer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "payload": {
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"contract":"termoose.error","contract_version":"1.0","code":"PROVIDER_TIMEOUT","message":"The provider did not respond before the timeout.","retryable":true,"retry_after_ms":1500,"origin":"model-provider"}

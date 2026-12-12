@@ -1,0 +1,1 @@
+{"contract":"termoose.message","contract_version":"1.0","message_type":"request","message_id":"not-a-uuid","correlation_id":"550e8400-e29b-41d4-a716-446655440001","created_at":"yesterday","producer":"example-adapter","payload":{}}
