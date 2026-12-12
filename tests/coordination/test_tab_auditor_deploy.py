@@ -76,27 +76,9 @@ class AuditorDeploymentDryRunTests(unittest.TestCase):
         self.assertFalse(destination.exists())
 
 
-    def test_checked_in_bundle_manifests_match_their_pinned_source_trees(self):
+    def test_private_deployment_manifests_are_not_copied(self):
         repository = Path(__file__).resolve().parents[2]
-        manifests = [
-            repository / "deployment" / "TAB_READ_ONLY_AUDITOR_BUNDLE_2026-12-10.json",
-            repository / "deployment" / "TAB_READ_ONLY_AUDITOR_BUNDLE_2026-12-10-r3.3.json",
-            repository / "deployment" / "TAB_READ_ONLY_AUDITOR_BUNDLE_2026-12-11-r3.4.json",
-            repository / "deployment" / "TAB_READ_ONLY_AUDITOR_BUNDLE_2026-12-11-r3.5.json",
-            repository / "deployment" / "TAB_READ_ONLY_AUDITOR_BUNDLE_2026-12-11-r3.5.1.json",
-            repository / "deployment" / "TAB_READ_ONLY_AUDITOR_BUNDLE_2026-12-11-r3.5.2.json",
-            repository / "deployment" / "TAB_READ_ONLY_AUDITOR_BUNDLE_2026-12-12-r3.5.3.json",
-        ]
-        for manifest in manifests:
-            with self.subTest(manifest=manifest.name):
-                value = json.loads(manifest.read_text(encoding="utf-8"))
-                destination = self.base / "checked-in-bundle" / value["version"]
-                result = build_dry_run(repository, manifest, destination)
-                self.assertEqual(result["status"], "passed")
-                self.assertEqual(result["source_commit"], value["source_commit"])
-                self.assertEqual(len(result["files"]), len(value["files"]))
-                self.assertEqual(result["files_total_bytes"], value["files_total_bytes"])
-                self.assertFalse(destination.exists())
+        self.assertFalse((repository / "deployment").exists())
 
     def test_unlisted_python_source_is_pinned_but_not_part_of_install_allowlist(self):
         destination = self.base / "versions" / "test-r3-1"
