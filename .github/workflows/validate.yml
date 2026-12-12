@@ -1,8 +1,8 @@
-name: Contract validation
+name: Public contract and TAB validation
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'feat/tab-readonly-auditor-r3.5.3-ci']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: contracts-${{ github.workflow }}-${{ github.ref }}
+  group: public-validation-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -22,5 +22,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install jsonschema
-      - run: python scripts/validate_contracts.py
+      - name: Install contract validator dependency
+        run: python -m pip install --disable-pip-version-check jsonschema
+      - name: Validate public contracts
+        run: python scripts/validate_contracts.py
+      - name: Compile TAB source
+        run: python -m compileall -q coordination scripts
+      - name: Test TAB read-only auditor
+        run: python -m unittest discover -s tests/coordination -p "test_readonly_auditor.py" -v
+      - name: Test TAB deployment dry-run
+        run: python -m unittest discover -s tests/coordination -p "test_tab_auditor_deploy.py" -v
+      - name: Test TAB installer
+        run: python -m unittest discover -s tests/coordination -p "test_tab_auditor_install.py" -v
