@@ -20,6 +20,10 @@ The project may be considered for an open-source release in the future. No relea
 
 The schemas are design proposals. Their presence does not mean that a production adapter already emits or consumes them.
 
+## TAB read-only auditor
+
+A curated, standalone subset of the TAB read-only repository auditor is published under `coordination/worker/`, with synthetic regression tests and a versioned deployment planner/installer under `scripts/`. The public copy is for source review and CI regression only: it is not a remote executor, does not enable polling or Goose, and does not constitute an Android/Termux deployment. See [the TAB auditor publication notes](docs/TAB_READ_ONLY_AUDITOR.md).
+
 ## External projects
 
 Goose and TermSearch remain independent upstream projects. Their source trees and histories are not vendored here.
