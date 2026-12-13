@@ -40,6 +40,33 @@ class ReadOnlyAuditorTests(unittest.TestCase):
                               stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                               stderr=subprocess.PIPE, check=True)
 
+    def test_worker_package_import_has_no_module_side_effects(self):
+        repository = Path(__file__).resolve().parents[2]
+        probe = (
+            "import sys; import coordination.worker; "
+            "loaded = sorted(name for name in sys.modules "
+            "if name.startswith('coordination.worker.')); "
+            "assert not loaded, loaded"
+        )
+        env = {
+            "PATH": os.defpath,
+            "PYTHONPATH": str(repository),
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONNOUSERSITE": "1",
+            "LC_ALL": "C",
+        }
+        result = subprocess.run(
+            [sys.executable, "-c", probe],
+            cwd=repository,
+            env=env,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            timeout=5,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr.decode("utf-8", "replace"))
+
     def test_clean_audit_is_json_compatible_and_does_not_mutate_checkout(self):
         head_before = self.git("rev-parse", "HEAD").stdout
         index = self.root / ".git" / "index"
