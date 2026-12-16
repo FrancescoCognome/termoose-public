@@ -25,7 +25,7 @@ class PrVerifierCliTests(unittest.TestCase):
         self.candidate = ReadyPullRequest(
             number=12,
             title="Test feature",
-            url="https://github.com/example-org/example-repo/pull/12",
+            url="https://github.com/example-org/termoose/pull/12",
             head_ref="feat/chatgpt/test-feature",
             head_sha="a" * 40,
             base_ref="main",
@@ -33,7 +33,7 @@ class PrVerifierCliTests(unittest.TestCase):
             labels=("tab:ready",),
         )
         self.snapshot = PrQueueSnapshot(
-            repository="example-org/example-repo",
+            repository="example-org/termoose",
             candidates=(self.candidate,),
             scanned=1,
             truncated=False,
@@ -110,11 +110,11 @@ class PrVerifierCliTests(unittest.TestCase):
                 devtools_call.return_value = devtools or self.devtools
                 publisher_type.return_value.publish.return_value = publication or PrPublishResult(
                     status="published",
-                    comment_url="https://github.com/example-org/example-repo/pull/12#issuecomment-99",
+                    comment_url="https://github.com/example-org/termoose/pull/12#issuecomment-99",
                     ready_label_removed=True,
                 )
                 args = [
-                    "--repository", "example-org/example-repo",
+                    "--repository", "example-org/termoose",
                     "--token-file", str(self.home / ".config/token"),
                     "--max-prs", max_prs,
                 ]
@@ -229,7 +229,7 @@ class PrVerifierCliTests(unittest.TestCase):
         second = ReadyPullRequest(
             number=13,
             title="Second feature",
-            url="https://github.com/example-org/example-repo/pull/13",
+            url="https://github.com/example-org/termoose/pull/13",
             head_ref="feat/chatgpt/second-feature",
             head_sha="c" * 40,
             base_ref="main",
@@ -245,7 +245,7 @@ class PrVerifierCliTests(unittest.TestCase):
             base_ref="main",
         )
         snapshot = PrQueueSnapshot(
-            repository="example-org/example-repo",
+            repository="example-org/termoose",
             candidates=(self.candidate, second),
             scanned=2,
             truncated=False,
@@ -297,7 +297,7 @@ class PrVerifierCliTests(unittest.TestCase):
     def test_partial_publication_is_blocked_not_passed(self):
         partial = PrPublishResult(
             status="partial",
-            comment_url="https://github.com/example-org/example-repo/pull/12#issuecomment-99",
+            comment_url="https://github.com/example-org/termoose/pull/12#issuecomment-99",
             ready_label_removed=False,
             error="head changed",
         )
@@ -332,7 +332,7 @@ class PrVerifierCliTests(unittest.TestCase):
 
     def test_truncated_queue_stops_before_worktree(self):
         snapshot = PrQueueSnapshot(
-            repository="example-org/example-repo",
+            repository="example-org/termoose",
             candidates=(self.candidate,),
             scanned=100,
             truncated=True,
@@ -347,7 +347,7 @@ class PrVerifierCliTests(unittest.TestCase):
 
     def test_candidate_budget_excess_stops_before_worktree(self):
         snapshot = PrQueueSnapshot(
-            repository="example-org/example-repo",
+            repository="example-org/termoose",
             candidates=(self.candidate, self.candidate),
             scanned=2,
             truncated=False,
@@ -362,7 +362,7 @@ class PrVerifierCliTests(unittest.TestCase):
 
     def test_empty_queue_is_idle(self):
         snapshot = PrQueueSnapshot(
-            repository="example-org/example-repo",
+            repository="example-org/termoose",
             candidates=(),
             scanned=0,
             truncated=False,
