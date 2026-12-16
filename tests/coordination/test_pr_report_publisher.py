@@ -321,7 +321,7 @@ class PublisherTests(unittest.TestCase):
             ),
         ])
         with self.assertRaises(PrQueueError) as caught:
-            publisher(opener)._request("GET", "/repos/example-org/example-repo/pulls/12")
+            publisher(opener)._request("GET", "/repos/example-org/termoose/pulls/12")
         message = str(caught.exception)
         self.assertIn("GET pull-request returned HTTP 403", message)
         self.assertIn("[REDACTED]", message)
@@ -340,7 +340,7 @@ class PublisherTests(unittest.TestCase):
             ),
         ])
         with self.assertRaises(PrQueueError) as caught:
-            publisher(opener)._request("GET", "/repos/example-org/example-repo/pulls/12")
+            publisher(opener)._request("GET", "/repos/example-org/termoose/pulls/12")
         self.assertIn("no structured GitHub error message", str(caught.exception))
         self.assertNotIn("raw response body", str(caught.exception))
 
