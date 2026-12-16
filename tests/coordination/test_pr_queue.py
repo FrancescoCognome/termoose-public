@@ -22,15 +22,15 @@ HEAD_SHA = "2" * 40
 
 def make_pr(*, number=12, labels=None, draft=True, state="open",
             base_ref="main", head_ref="feat/chatgpt/add-feature",
-            base_repo="example-org/example-repo",
-            head_repo="example-org/example-repo",
+            base_repo="example-org/termoose",
+            head_repo="example-org/termoose",
             base_sha=BASE_SHA, head_sha=HEAD_SHA):
     return {
         "number": number,
         "title": "Add feature",
         "state": state,
         "draft": draft,
-        "html_url": f"https://github.com/example-org/example-repo/pull/{number}",
+        "html_url": f"https://github.com/example-org/termoose/pull/{number}",
         "labels": [{"name": name} for name in (labels or ["tab:ready"])],
         "base": {
             "ref": base_ref,
@@ -47,8 +47,8 @@ def make_pr(*, number=12, labels=None, draft=True, state="open",
 
 def make_graphql_node(*, number=12, labels=None, draft=True, state="OPEN",
                       base_ref="main", head_ref="feat/chatgpt/add-feature",
-                      base_repo="example-org/example-repo",
-                      head_repo="example-org/example-repo",
+                      base_repo="example-org/termoose",
+                      head_repo="example-org/termoose",
                       base_sha=BASE_SHA, head_sha=HEAD_SHA):
     item = make_pr(
         number=number, labels=labels, draft=draft, state="open",
@@ -238,7 +238,7 @@ class GitHubClientTests(unittest.TestCase):
     def test_uses_minimal_read_only_graphql_request_and_reports_candidates(self):
         client, opener = self.make_client(FakeResponse(make_graphql_response()))
         result = client.list_ready()
-        self.assertEqual(result.repository, "example-org/example-repo")
+        self.assertEqual(result.repository, "example-org/termoose")
         self.assertEqual([item.number for item in result.candidates], [12])
         self.assertEqual(result.candidates[0].head_sha, HEAD_SHA)
         self.assertEqual(result.candidates[0].base_ref, "main")
@@ -250,7 +250,7 @@ class GitHubClientTests(unittest.TestCase):
         request_body = json.loads(opener.request.data.decode("utf-8"))
         self.assertIn("search(query: $query, type: ISSUE, first: 4)", request_body["query"])
         self.assertIn("labels(first: 20)", request_body["query"])
-        self.assertIn("repo:example-org/example-repo is:pr is:open draft:true label:tab:ready", request_body["variables"]["query"])
+        self.assertIn("repo:example-org/termoose is:pr is:open draft:true label:tab:ready", request_body["variables"]["query"])
         self.assertNotIn("body", request_body["query"].lower())
 
     def test_marks_graphql_page_truncated_when_more_prs_exist(self):
