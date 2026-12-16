@@ -2,7 +2,7 @@ name: Public contract and TAB validation
 
 on:
   push:
-    branches: [main, 'feat/tab-readonly-auditor-r3.5.3-ci']
+    branches: [main, 'feat/tab-readonly-auditor-r3.5.3-ci', 'ci/temp-pr-verifier-20261216']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -34,3 +34,10 @@ jobs:
         run: python -m unittest discover -s tests/coordination -p "test_tab_auditor_deploy.py" -v
       - name: Test TAB installer
         run: python -m unittest discover -s tests/coordination -p "test_tab_auditor_install.py" -v
+      - name: Test temporary PR verifier queue/worktree/audit/publisher/CLI
+        run: |
+          python -m unittest tests.coordination.test_pr_queue -v
+          python -m unittest tests.coordination.test_pr_worktree -v
+          python -m unittest tests.coordination.test_pr_audit -v
+          python -m unittest tests.coordination.test_pr_report_publisher -v
+          python -m unittest tests.coordination.test_pr_verifier_cli -v
