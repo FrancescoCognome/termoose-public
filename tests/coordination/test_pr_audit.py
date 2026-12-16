@@ -257,12 +257,13 @@ class PrAuditRunnerTests(unittest.TestCase):
             "print(json.dumps({'schema':'TAB-repository-audit-v1','status':'passed',"
             "'repository':{'head':'synthetic-head'},'checks':[],'findings':[]}))\n"
         )
-        result = run_trusted_readonly_audit(
-            worktree=self.worktree,
-            trusted_auditor_root=self.trusted,
-            base_sha=base_sha,
-            timeout_seconds=10,
-        )
+        with patch.dict(os.environ, {"HOME": str(self.home)}):
+            result = run_trusted_readonly_audit(
+                worktree=self.worktree,
+                trusted_auditor_root=self.trusted,
+                base_sha=base_sha,
+                timeout_seconds=10,
+            )
         self.assertEqual(result.status, "completed")
         self.assertEqual(result.exit_code, 1)
         self.assertEqual(result.report["status"], "findings")
