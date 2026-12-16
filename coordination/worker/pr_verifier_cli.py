@@ -20,7 +20,7 @@ from .tab_devtools import (TAB_DEVTOOLS_EXECUTION_GATE_PASSED, DevtoolsError,
 
 _TRUSTED_AUDITOR_VERSIONS = ("2026.12.13-r3.5.3", "2026.12.14-r3.5.4")
 _MAX_PR_COUNT = 3
-_ALLOWED_REPOSITORY = "example-org/example-repo"
+_ALLOWED_REPOSITORY = "example-org/termoose"
 
 
 def _emit(value: dict[str, Any], exit_code: int) -> int:
