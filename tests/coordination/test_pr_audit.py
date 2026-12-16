@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import py_compile
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
