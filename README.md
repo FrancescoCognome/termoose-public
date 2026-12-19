@@ -1,12 +1,12 @@
-# Termoose
+# Segretar IA — public contracts
 
-Termoose is an experimental, modular agentic software project for Android and Termux. It explores the coordination of language models, deterministic tools, adapters and structured interfaces.
+Segretar IA, formerly Termoose, is a personal agentic ecosystem for Android and Termux. It coordinates language models, deterministic tools, adapters and structured interfaces.
 
-This public repository is a **curated source publication**, not a mirror of the private development repository. It starts with language-neutral JSON contracts and their synthetic examples. It does not contain the private repository's Git history, device inventories, conversation-derived audits, runtime configuration, deployment bundles or personal logs.
+This public repository is a **curated source publication**, not a mirror of the principal development repository. It starts with language-neutral JSON contracts and their synthetic examples. It does not contain the full development repository's Git history, device inventories, conversation-derived audits, runtime configuration, deployment bundles or personal logs.
 
 ## Project status and rights
 
-**Early alpha — development remains private.**
+**Early alpha — limited curated publication.** The principal repository is temporarily public by the owner's explicit choice; this does not make this repository a mirror or broaden its publication scope.
 
 No open-source licence or other permission to reuse, modify, redistribute or create derivative works is granted by this repository. Unless a separate written permission applies, all rights are reserved by the copyright holder. Public visibility on GitHub does not itself grant reuse rights. GitHub's platform features and terms may permit certain actions, such as viewing and forking; this notice does not technically disable them.
 
